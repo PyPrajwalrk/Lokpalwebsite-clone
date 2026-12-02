@@ -16,7 +16,6 @@ import LodgeComplaint from "./pages/LodgeComplaint";
 import CaseStatus from "./pages/CaseStatus";
 import ComplaintFormat from "./pages/ComplaintFormat";
 import Instruction from "./pages/Instruction";
-
 import Contact from "./pages/Contact/Contact";
 import CircularNotifications from "./pages/CircularNotifications/CircularNotifications";
 
