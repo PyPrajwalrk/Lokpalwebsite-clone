@@ -5,84 +5,63 @@
 .members-section {
     width: 100%;
     max-width: none;
-    margin: 70px 0;
-    padding: 45px 5%;
+    margin: 60px 0;
+    padding: 40px 5% 50px;
 
-    /* Light Cream Background */
-    background: linear-gradient(
-        135deg,
-        #fffdf7 0%,
-        #fffaf0 50%,
-        #fdfcf8 100%
-    );
+    background: #ffffff;
 
-    border-radius: 0;
     position: relative;
-    overflow: hidden;
+
+    font-family: "Open Sans", "Segoe UI", Arial, sans-serif;
 }
 
 
 /* ========================================
-   SUBTLE BACKGROUND WAVES
+   HEADING
 ======================================== */
 
-.members-section::before {
-    content: "";
-    position: absolute;
+.members-heading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 
-    top: 0;
-    right: -100px;
-
-    width: 500px;
-    height: 350px;
-
-    background:
-        repeating-radial-gradient(
-            ellipse at right,
-            transparent 0 18px,
-            rgba(55, 160, 220, 0.08) 19px 21px,
-            transparent 22px 38px
-        );
-
-    opacity: 0.6;
-
-    pointer-events: none;
+    margin-bottom: 36px;
 }
 
+.members-heading h2 {
+    margin: 0;
 
-/* ========================================
-   MAIN HEADING
-======================================== */
+    font-size: 42px;
+    font-weight: 800;
+    line-height: 1.15;
 
-.members-section > h2 {
-    position: relative;
-    z-index: 1;
-
-    text-align: center;
-
-    font-size: 36px;
-
-    color: #123b78;
-
-    margin: 0 0 45px;
+    color: #061f6b;
 }
 
+.members-hindi {
+    margin: 4px 0 12px;
 
-/* Small Blue Line */
+    font-size: 22px;
+    font-weight: 600;
 
-.members-section > h2::after {
-    content: "";
+    color: #333333;
+}
 
+/* Saffron - white - green bar */
+.members-bar {
     display: block;
 
-    width: 65px;
-    height: 3px;
+    width: 190px;
+    height: 7px;
 
-    background: #4aa9df;
+    border-radius: 6px;
 
-    margin: 10px auto 0;
-
-    border-radius: 10px;
+    background: linear-gradient(
+        to right,
+        #ff9933 0 33.3%,
+        #e3e3e3 33.3% 66.6%,
+        #138808 66.6% 100%
+    );
 }
 
 
@@ -91,33 +70,183 @@
 ======================================== */
 
 .member-card {
+    --band: 100px;
+    --photo: 132px;
+    --photo-top: 14px;
+
+    display: flex;
+    flex-direction: column;
+
     background: #ffffff;
-
-    border: 1px solid #d5e7f5;
-
-    border-radius: 10px;
-
+    border-radius: 14px;
     overflow: hidden;
 
-    box-shadow:
-        0 5px 16px rgba(20, 72, 120, 0.12);
+    box-shadow: 0 6px 20px rgba(6, 31, 107, 0.16);
 
-    transition:
-        transform 0.3s ease,
-        box-shadow 0.3s ease;
-
-    position: relative;
-    z-index: 1;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
-
-
-/* Hover */
 
 .member-card:hover {
     transform: translateY(-5px);
 
-    box-shadow:
-        0 12px 25px rgba(20, 72, 120, 0.18);
+    box-shadow: 0 14px 28px rgba(6, 31, 107, 0.22);
+}
+
+
+/* Navy band with saffron line, photo sits on top of it */
+
+.member-top {
+    position: relative;
+
+    height: var(--band);
+
+    background: linear-gradient(180deg, #0a2a8a 0%, #061f6b 100%);
+    border-bottom: 4px solid #ff8c0a;
+}
+
+.member-top img {
+    position: absolute;
+    top: var(--photo-top);
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: var(--photo);
+    height: var(--photo);
+
+    object-fit: cover;
+    object-position: center top;
+
+    background: #ffffff;
+    border: 4px solid #ffffff;
+    border-radius: 50%;
+
+    box-shadow: 0 0 0 2px #ff8c0a, 0 6px 14px rgba(6, 31, 107, 0.3);
+}
+
+
+/* ========================================
+   MEMBER INFORMATION
+======================================== */
+
+.member-info {
+    flex: 1;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    text-align: center;
+    background: #ffffff;
+
+    /* leaves room for the part of the photo that hangs below the band */
+    padding: calc(var(--photo) + var(--photo-top) - var(--band) + 14px) 16px 26px;
+}
+
+
+/* Role badge */
+
+.member-info h3 {
+    margin: 0 0 10px;
+    padding: 4px 14px;
+
+    border-radius: 6px;
+
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+}
+
+.role-chair {
+    background: #061f6b;
+    color: #ffffff;
+}
+
+.role-judicial {
+    background: #e4f5e1;
+    color: #17731c;
+    border: 1px solid #b6dfb2;
+}
+
+.role-member {
+    background: #fdecd0;
+    color: #c4620a;
+    border: 1px solid #f5cf9a;
+}
+
+
+/* Name */
+
+.member-name {
+    margin: 0 0 8px;
+
+    font-size: 21px;
+    font-weight: 800;
+    line-height: 1.25;
+
+    color: #061f6b;
+}
+
+
+/* Designation */
+
+.member-designation {
+    margin: 0 0 20px;
+
+    font-size: 15px;
+    line-height: 1.45;
+
+    color: #222222;
+}
+
+
+/* ========================================
+   KNOW MORE BUTTON
+======================================== */
+
+.member-info button {
+    position: relative;
+
+    margin-top: auto;
+    padding: 9px 24px;
+
+    background: #ffffff;
+    color: #061f6b;
+
+    border: 2px solid #12328f;
+    border-radius: 8px;
+
+    font-size: 16px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: background-color 0.2s, color 0.2s;
+}
+
+/* saffron line under the button */
+.member-info button::after {
+    content: "";
+
+    position: absolute;
+    left: 50%;
+    bottom: -9px;
+    transform: translateX(-50%);
+
+    width: 62%;
+    height: 4px;
+
+    border-radius: 3px;
+    background: #ff8c0a;
+}
+
+.member-info button:hover {
+    background: #061f6b;
+    color: #ffffff;
+}
+
+.member-info button {
+    margin-bottom: 8px;
 }
 
 
@@ -126,26 +255,30 @@
 ======================================== */
 
 .chairperson-card {
-    width: 280px;
+    --band: 120px;
+    --photo: 176px;
+    --photo-top: 16px;
 
-    margin: 0 auto 45px;
+    width: 100%;
+    max-width: 490px;
 
-    position: relative;
-    z-index: 1;
+    margin: 0 auto 36px;
+
+    border: 3px solid #ff8c0a;
+    border-radius: 14px;
 }
 
+.chairperson-card .member-name {
+    font-size: 28px;
+}
 
-.chairperson-card > img {
-    width: 145px;
-    height: 145px;
+.chairperson-card .member-designation {
+    font-size: 17px;
+}
 
-    object-fit: cover;
-
-    border-radius: 50%;
-
-    display: block;
-
-    margin: 18px auto 12px;
+.chairperson-card .member-info h3 {
+    font-size: 16px;
+    padding: 6px 18px;
 }
 
 
@@ -155,100 +288,13 @@
 
 .members-grid {
     width: 100%;
-
-    position: relative;
-    z-index: 1;
+    max-width: 1200px;
+    margin: 0 auto;
 
     display: grid;
-
     grid-template-columns: repeat(3, 1fr);
 
-    gap: 25px;
-}
-
-
-/* Member Images */
-
-.member-card > img {
-    width: 125px;
-    height: 125px;
-
-    object-fit: cover;
-
-    border-radius: 50%;
-
-    display: block;
-
-    margin: 18px auto 12px;
-}
-
-
-/* ========================================
-   MEMBER INFORMATION
-======================================== */
-
-.member-info {
-    background: #14518d;
-
-    color: white;
-
-    text-align: center;
-
-    padding: 15px 12px 17px;
-}
-
-
-/* Member Name / Role */
-
-.member-info h3 {
-    margin: 0 0 7px;
-
-    font-size: 19px;
-
-    font-weight: 600;
-}
-
-
-/* Designation */
-
-.member-info p {
-    margin: 0 0 15px;
-
-    font-size: 15px;
-
-    line-height: 1.3;
-}
-
-
-/* ========================================
-   MORE INFO BUTTON
-======================================== */
-
-.member-info button {
-    border: 1px solid #4aa9df;
-
-    background: white;
-
-    color: #14518d;
-
-    padding: 8px 16px;
-
-    border-radius: 5px;
-
-    font-weight: bold;
-
-    cursor: pointer;
-
-    transition: 0.25s;
-}
-
-
-.member-info button:hover {
-    background: #4aa9df;
-
-    color: white;
-
-    transform: translateY(-1px);
+    gap: 28px 24px;
 }
 
 
@@ -405,6 +451,18 @@
 
 
 /* ========================================
+   TABLET
+======================================== */
+
+@media (max-width: 1024px) {
+
+    .members-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+
+/* ========================================
    MOBILE RESPONSIVE
 ======================================== */
 
@@ -412,68 +470,71 @@
 
     .members-section {
         width: 100%;
-
         max-width: 100%;
 
-        margin: 45px 0;
-
-        padding: 35px 12px;
-
-        border-radius: 0;
+        margin: 40px 0;
+        padding: 30px 14px 36px;
     }
 
-
-    /* Heading */
-
-    .members-section > h2 {
-        font-size: 28px;
-
-        margin-bottom: 30px;
+    .members-heading {
+        margin-bottom: 26px;
     }
 
+    .members-heading h2 {
+        font-size: 30px;
+    }
 
-    /* Members */
+    .members-hindi {
+        font-size: 18px;
+    }
+
+    .members-bar {
+        width: 140px;
+        height: 6px;
+    }
+
+    .chairperson-card {
+        --band: 100px;
+        --photo: 150px;
+
+        margin-bottom: 26px;
+    }
+
+    .chairperson-card .member-name {
+        font-size: 23px;
+    }
+
+    .chairperson-card .member-designation {
+        font-size: 15px;
+    }
+
+    .member-name {
+        font-size: 19px;
+    }
+}
+
+
+@media (max-width: 640px) {
 
     .members-grid {
         grid-template-columns: 1fr;
 
-        gap: 18px;
+        gap: 22px;
     }
 
-
-    /* Chairperson */
-
-    .chairperson-card {
-        width: 280px;
-
-        max-width: 100%;
-
-        margin-bottom: 30px;
+    .member-card:not(.chairperson-card) {
+        max-width: 420px;
+        width: 100%;
+        margin: 0 auto;
     }
+}
 
 
-    /* Member Image */
+/* ========================================
+   MORE INFO MODAL - MOBILE
+======================================== */
 
-    .member-card > img {
-        width: 115px;
-
-        height: 115px;
-    }
-
-
-    /* Member Text */
-
-    .member-info h3 {
-        font-size: 17px;
-    }
-
-
-    .member-info p {
-        font-size: 13px;
-    }
-
-
-    /* Modal */
+@media (max-width: 768px) {
 
     .member-modal {
         padding: 25px;

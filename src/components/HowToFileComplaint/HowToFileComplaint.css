@@ -1,50 +1,124 @@
 .how-to-file {
+    display: flex;
+    flex-direction: column;
+
+    /* equal height with the card next to it */
+    align-self: stretch;
+
     width: 100%;
     margin: 0;
     padding: 0;
+
+    background: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+
+    box-shadow: 0 6px 20px rgba(6, 31, 107, 0.14);
+
+    font-family: "Open Sans", "Segoe UI", Arial, sans-serif;
+}
+
+
+/* =========================
+   HEADER BAR
+========================= */
+
+.how-to-file-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    padding: 12px 18px;
+
+    background: #061f6b;
+    border-bottom: 4px solid #ff8c0a;
 }
 
 .how-to-file h2 {
-    margin: 0 0 18px;
+    margin: 0;
 
-    color: #123b78;
-    font-size: 28px;
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1.2;
 
-    position: relative;
+    color: #ffffff;
 }
 
 .how-to-file h2::after {
-    content: "";
-    display: block;
+    display: none;
+}
 
-    width: 45px;
-    height: 3px;
+.video-language {
+    height: 38px;
+    padding: 0 10px;
 
-    background: #4aa9df;
+    background: #ffffff;
+    color: #061f6b;
 
-    margin-top: 8px;
+    border: none;
+    border-radius: 6px;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+
+/* =========================
+   BODY
+========================= */
+
+.how-to-file-body {
+    flex: 1;
+    padding: 18px;
 }
 
 .how-to-file video {
     width: 100%;
+    aspect-ratio: 16 / 9;
     display: block;
 
+    background: #ffffff;
     border-radius: 10px;
-
-    border: 1px solid #d8e8f4;
-
-    box-shadow: 0 6px 18px rgba(20, 72, 120, 0.12);
+    object-fit: contain;
 }
+
+.how-to-file-caption {
+    margin: 14px 0 0;
+
+    font-size: 16px;
+    line-height: 1.5;
+
+    color: #222222;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
 
 @media (max-width: 768px) {
 
-    .how-to-file h2 {
-        font-size: 20px;
-        text-align: left;
-        margin-bottom: 12px;
+    .how-to-file-header {
+        padding: 10px 14px;
     }
 
-    .how-to-file video {
-        border-radius: 7px;
+    .how-to-file h2 {
+        font-size: 18px;
+    }
+
+    .video-language {
+        height: 34px;
+        font-size: 12px;
+    }
+
+    .how-to-file-body {
+        padding: 12px;
+    }
+
+    .how-to-file-caption {
+        font-size: 14px;
     }
 }

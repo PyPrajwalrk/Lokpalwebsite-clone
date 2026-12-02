@@ -1,65 +1,356 @@
 .hero {
-    width: 100%;
-    height: 450px;
     position: relative;
+    width: 100%;
+    height: clamp(360px, 24.6vw, 470px);
     overflow: hidden;
+
+    background: #dce8fa;
+    font-family: "Open Sans", "Segoe UI", Arial, sans-serif;
 }
 
-.hero img {
+
+/* =========================
+   IMAGES (right side, 67.5%)
+========================= */
+
+.hero-slides {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 67.5%;
+    overflow: hidden;
+
+    background: #dce8fa;
+}
+
+.hero-slide {
+    position: absolute;
+    inset: 0;
+
+    opacity: 0;
+    transition: opacity 0.9s ease-in-out;
+}
+
+.hero-slide.active {
+    opacity: 1;
+}
+
+/* Soft blurred copy of the same picture fills any space around it */
+.hero-slide-bg {
+    position: absolute;
+    inset: -20px;
+
+    width: calc(100% + 40px);
+    height: calc(100% + 40px);
+    object-fit: cover;
+
+    filter: blur(16px) brightness(1.08) saturate(1.1);
+}
+
+/* The sharp picture: fills the full width, shown whole, never stretched */
+.hero-slide-img {
+    position: absolute;
+    inset: 0;
+
     width: 100%;
     height: 100%;
-    display: block;
-    object-fit: cover;
+    object-fit: contain;
 }
 
-/* Previous & Next buttons */
+/* 16:9 building picture: fills the whole area (only a sliver is trimmed) */
+.hero-slide--fill .hero-slide-img {
+    object-fit: cover;
+    object-position: center 40%;
+}
+
+
+/* =========================
+   TEXT PANEL (left side, 32.5%)
+========================= */
+
+/* Solid navy panel with a straight edge, like the reference */
+.hero-panel {
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 32.5%;
+    z-index: 2;
+
+    background: #0b2470;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+
+    height: 100%;
+    width: 100%;
+    padding: 0 4% 0 14.5%;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.hero-accent {
+    display: block;
+    width: 60px;
+    height: 5px;
+    margin-bottom: 14px;
+
+    background: #ff9900;
+}
+
+.hero-eyebrow {
+    margin: 0 0 8px;
+
+    font-size: clamp(14px, 1.3vw, 20px);
+    font-weight: 700;
+    letter-spacing: 0.5px;
+
+    color: #ff9900;
+}
+
+.hero-title {
+    margin: 0 0 12px;
+
+    font-size: clamp(24px, 2.9vw, 46px);
+    font-weight: 700;
+    line-height: 1.12;
+
+    color: #ffffff;
+}
+
+.hero-hindi {
+    margin: 0 0 10px;
+
+    font-size: clamp(15px, 1.45vw, 23px);
+
+    color: #ffffff;
+}
+
+.hero-text {
+    margin: 0 0 22px;
+
+    font-size: clamp(13px, 1.1vw, 17px);
+    line-height: 1.6;
+
+    color: rgba(255, 255, 255, 0.92);
+}
+
+.hero-btn {
+    display: inline-block;
+    padding: 12px 26px;
+
+    background: #ff9900;
+    color: #061f6b;
+
+    font-size: clamp(14px, 1.2vw, 18px);
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+
+    transition: background-color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+.hero-btn:hover {
+    background: #ffae33;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.3);
+}
+
+
+/* =========================
+   ARROWS
+========================= */
+
 .prev-btn,
 .next-btn {
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
-    z-index: 2;
+    z-index: 3;
 
-    width: 45px;
-    height: 45px;
+    width: 44px;
+    height: 44px;
+    padding: 0;
 
-    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
     border-radius: 50%;
-
-    background: rgba(0, 0, 0, 0.45);
-    color: white;
-
-    font-size: 26px;
     cursor: pointer;
+
+    transition: background-color 0.2s;
+}
+
+.prev-btn svg,
+.next-btn svg {
+    width: 22px;
+    height: 22px;
+
+    fill: none;
+    stroke: #ffffff;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
 }
 
 .prev-btn {
-    left: 20px;
+    left: 1.5%;
+
+    background: rgba(255, 255, 255, 0.12);
+    border: 2px solid rgba(255, 255, 255, 0.85);
+}
+
+.prev-btn:hover {
+    background: rgba(255, 255, 255, 0.28);
 }
 
 .next-btn {
-    right: 20px;
+    right: 1.5%;
+
+    background: #0a2a8a;
+    border: 2px solid #ffffff;
 }
 
-/* Hover effect */
-.prev-btn:hover,
 .next-btn:hover {
-    background: rgba(0, 0, 0, 0.7);
+    background: #12399a;
 }
 
 
-/* Mobile */
-@media (max-width: 768px) {
+/* =========================
+   DOTS
+========================= */
+
+.hero-dots {
+    position: absolute;
+    bottom: 18px;
+    /* centre of the image area (32.5% + 67.5% / 2) */
+    left: 66.25%;
+    transform: translateX(-50%);
+    z-index: 3;
+
+    display: flex;
+    gap: 12px;
+}
+
+.hero-dot {
+    width: 15px;
+    height: 15px;
+    padding: 0;
+
+    background: #ffffff;
+    border: 2px solid #0a2a8a;
+    border-radius: 50%;
+    cursor: pointer;
+
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.hero-dot:hover {
+    transform: scale(1.2);
+}
+
+.hero-dot.active {
+    background: #0a2a8a;
+}
+
+
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width: 1024px) {
 
     .hero {
-        height: 300px;
+        height: 380px;
     }
 
     .prev-btn,
     .next-btn {
         width: 38px;
         height: 38px;
-        font-size: 20px;
+    }
+
+    .prev-btn svg,
+    .next-btn svg {
+        width: 18px;
+        height: 18px;
+    }
+
+    .hero-btn {
+        padding: 10px 18px;
+    }
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 768px) {
+
+    .hero {
+        height: auto;
+
+        display: flex;
+        flex-direction: column;
+    }
+
+    /* Text first, images below */
+    .hero-panel {
+        position: relative;
+        order: 1;
+
+        width: 100%;
+    }
+
+    .hero-content {
+        width: 100%;
+        padding: 28px 20px;
+    }
+
+    .hero-title {
+        font-size: 30px;
+    }
+
+    .hero-hindi {
+        font-size: 18px;
+    }
+
+    .hero-text {
+        font-size: 15px;
+    }
+
+    .hero-btn {
+        font-size: 16px;
+    }
+
+    .hero-slides {
+        position: relative;
+        order: 2;
+
+        width: 100%;
+        height: 240px;
+    }
+
+    .prev-btn,
+    .next-btn {
+        top: auto;
+        bottom: 120px;
+        transform: translateY(50%);
+
+        width: 36px;
+        height: 36px;
     }
 
     .prev-btn {
@@ -68,5 +359,10 @@
 
     .next-btn {
         right: 10px;
+    }
+
+    .hero-dots {
+        bottom: 10px;
+        left: 50%;
     }
 }

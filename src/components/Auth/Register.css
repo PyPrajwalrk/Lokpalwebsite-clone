@@ -1,0 +1,38 @@
+/* Register-specific styles (shared ones are in Login.css) */
+.reg-title { text-align: center; margin-bottom: 26px; }
+.reg-title h1 { margin: 0; font-size: 32px; color: #0a2463; display: inline-block; padding-bottom: 10px; border-bottom: 4px solid #f5a623; }
+.reg-title p { margin: 12px 0 0; font-size: 16px; }
+
+.reg-grid { display: grid; grid-template-columns: minmax(0, 2.4fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+
+.reg-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 24px; }
+.reg-wide { grid-column: 1 / -1; }
+.reg-field { display: flex; gap: 10px; align-items: flex-start; }
+.reg-icon { flex: 0 0 40px; height: 40px; margin-top: 4px; border: 1px solid #c9d3e6; border-radius: 6px; background: #f7f9fd; display: grid; place-items: center; font-size: 18px; }
+.reg-field-main { flex: 1; min-width: 0; }
+.reg-field-main label { display: block; font-weight: 700; font-size: 14px; margin-bottom: 3px; }
+.req { color: #d32f2f; }
+.reg-field-main input, .reg-field-main select, .reg-field-main textarea { width: 100%; box-sizing: border-box; border: 1px solid #b9c6dd; border-radius: 4px; padding: 8px 10px; font-size: 14px; font-family: inherit; background: #fff; }
+.reg-field-main input, .reg-field-main select { height: 36px; }
+.reg-field-main textarea { resize: vertical; min-height: 56px; }
+.reg-field-main select:disabled { background: #eef1f6; cursor: not-allowed; }
+.reg-field-main input:focus, .reg-field-main select:focus, .reg-field-main textarea:focus { outline: 2px solid #f58220; outline-offset: 0; }
+.reg-with-eye { position: relative; }
+.reg-with-eye input { padding-right: 40px; }
+.reg-with-eye .auth-eye { position: absolute; right: 0; top: 0; height: 36px; }
+
+.reg-captcha { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; margin: 18px 0; }
+.reg-captcha-box { display: flex; align-items: center; gap: 10px; }
+.reg-captcha-code { flex: 0 1 180px; text-align: center; background: repeating-linear-gradient(135deg, #f0f0f0, #f0f0f0 6px, #e6e6e6 6px, #e6e6e6 12px); padding: 8px 14px; font: 700 24px "Courier New", monospace; letter-spacing: 4px; color: #222; user-select: none; border-radius: 4px; }
+.reg-refresh { width: 40px; height: 40px; border: 1px solid #c9d3e6; border-radius: 6px; background: #fff; font-size: 20px; cursor: pointer; }
+.reg-refresh:hover { background: #eef3fb; }
+.reg-captcha-input input { width: 100%; height: 40px; box-sizing: border-box; border: 1px solid #b9c6dd; border-radius: 4px; padding: 0 12px; font-size: 14px; font-family: inherit; }
+.reg-login-line { text-align: center; margin: 16px 0 0; font-size: 16px; }
+
+@media (max-width: 992px) {
+    .reg-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 700px) {
+    .reg-fields, .reg-captcha { grid-template-columns: 1fr; }
+    .reg-title h1 { font-size: 26px; }
+}

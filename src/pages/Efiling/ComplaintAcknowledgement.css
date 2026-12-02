@@ -1,0 +1,76 @@
+.ack-page { font-family: "Segoe UI", "Noto Sans", Arial, sans-serif; background: #f4f7fc; padding: 28px 0 56px; color: #1c2541; }
+.ack-wrap { max-width: 900px; margin: 0 auto; padding: 0 20px; box-sizing: border-box; }
+.ack-success { text-align: center; color: #1b6b2f; font-size: 22px; margin: 0 0 20px; }
+
+.ack-slip { position: relative; background: #fff; border: 4px solid #0a2463; border-radius: 22px; padding: 28px 36px 24px; box-shadow: 0 6px 22px rgba(10,36,99,.14); overflow: hidden; }
+.ack-brand { display: flex; align-items: center; gap: 22px; }
+.ack-brand img { height: 90px; width: auto; max-width: 40%; object-fit: contain; }
+.ack-brand-text { border-left: 3px solid #0a2463; padding-left: 22px; }
+.ack-brand-text h2 { margin: 0; font-size: 38px; color: #0a2463; border-bottom: 2px solid #0a2463; line-height: 1.2; }
+.ack-brand-text p { margin: 6px 0 0; font-size: 34px; color: #0a2463; font-weight: 700; }
+
+.ack-heading { display: flex; align-items: center; gap: 16px; margin: 22px 0; }
+.ack-heading::before, .ack-heading::after { content: ""; flex: 1; height: 2px; background: #0a2463; }
+.ack-heading span { background: #dce8fa; color: #0a2463; font-size: 26px; font-weight: 700; padding: 8px 32px; border-radius: 12px; }
+
+.ack-rows { margin: 0; }
+.ack-rows > div { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 14px; align-items: center; margin-bottom: 8px; }
+.ack-rows dt { background: #dce8fa; color: #0a2463; font-weight: 700; font-size: 19px; padding: 8px 16px; border-radius: 8px; }
+.ack-rows dd { margin: 0; font-size: 20px; overflow-wrap: anywhere; }
+.ack-rows dd::before { content: ": "; margin-right: 8px; font-weight: 700; }
+.ack-no { color: #b71c1c; font-weight: 800; font-size: 28px !important; }
+
+.ack-stamp { display: flex; justify-content: center; margin: 26px 0 28px; }
+.ack-stamp span { display: inline-block; transform: rotate(-4deg); border: 5px double #c62828; color: #c62828; font-size: 30px; font-weight: 900; letter-spacing: 1px; text-transform: uppercase; text-align: center; line-height: 1.2; padding: 12px 34px; border-radius: 10px; opacity: .88; }
+
+.ack-bar { text-align: center; }
+.ack-barcode { display: block; width: 300px; max-width: 80%; height: 56px; margin: 0 auto 4px; }
+.ack-bar strong { font-size: 26px; color: #0a2463; letter-spacing: 1px; }
+
+.ack-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 16px; margin-top: 26px; }
+.ack-btn-primary, .ack-btn-outline { height: 48px; padding: 0 24px; border-radius: 6px; font-size: 16px; font-weight: 700; font-family: inherit; cursor: pointer; }
+.ack-btn-primary { background: #ea6a0a; color: #fff; border: 2px solid #ea6a0a; }
+.ack-btn-primary:hover { background: #cf5a00; }
+.ack-btn-outline { background: #fff; color: #0a2463; border: 2px solid #0a2463; }
+.ack-btn-outline:hover { background: #eef3fb; }
+
+.ack-details { background: #fff; border-radius: 10px; box-shadow: 0 3px 12px rgba(10,36,99,.1); margin-top: 24px; overflow: hidden; }
+.ack-details h3 { margin: 0; background: #0a2463; color: #fff; padding: 12px 20px; font-size: 18px; }
+.ack-details table { width: 100%; border-collapse: collapse; }
+.ack-details th, .ack-details td { padding: 10px 20px; text-align: left; vertical-align: top; border-bottom: 1px solid #e3e8f0; overflow-wrap: anywhere; }
+.ack-details th { width: 220px; color: #0a2463; background: #f7f9fd; }
+.ack-details td { white-space: pre-wrap; }
+.ack-note { text-align: center; font-size: 13px; color: #555; margin-top: 22px; }
+
+@media (max-width: 700px) {
+    .ack-slip { padding: 20px 16px; border-radius: 16px; }
+    .ack-brand { flex-direction: column; text-align: center; }
+    .ack-brand-text { border-left: 0; padding-left: 0; }
+    .ack-brand-text h2 { font-size: 26px; }
+    .ack-brand-text p { font-size: 24px; }
+    .ack-heading span { font-size: 18px; padding: 6px 14px; }
+    .ack-rows > div { grid-template-columns: 1fr; gap: 4px; }
+    .ack-rows dd { font-size: 17px; }
+    .ack-stamp span { font-size: 20px; padding: 8px 16px; }
+    .ack-details th { width: 120px; padding: 8px 10px; }
+    .ack-details td { padding: 8px 10px; }
+}
+
+/* ---------- Print: only the slip, A4 ---------- */
+@page { size: A4 landscape; margin: 12mm; }
+
+@media print {
+    body.printing-ack * { visibility: hidden !important; }
+    body.printing-ack .ack-slip,
+    body.printing-ack .ack-slip * { visibility: visible !important; }
+    body.printing-ack .ack-slip {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        box-shadow: none;
+        box-sizing: border-box;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+}

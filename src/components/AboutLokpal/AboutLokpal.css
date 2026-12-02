@@ -1,93 +1,177 @@
 .about-lokpal {
+    display: flex;
+    flex-direction: column;
+
+    /* equal height with the card next to it */
+    align-self: stretch;
+
     width: 100%;
     max-width: none;
     margin: 0;
+    padding: 0;
 
-    background: #fffdf7;
+    background: #ffffff;
+    border: none;
+    border-radius: 12px;
+    overflow: hidden;
 
-    border: 1px solid #e8e4d8;
+    box-shadow: 0 6px 20px rgba(6, 31, 107, 0.14);
 
-    border-radius: 10px;
-
-    padding: 25px;
-
-    box-shadow: 0 5px 15px rgba(20, 72, 120, 0.07);
+    font-family: "Open Sans", "Segoe UI", Arial, sans-serif;
 }
 
+
+/* =========================
+   HEADER BAR
+========================= */
+
 .about-lokpal h2 {
-    margin: 0 0 18px;
+    margin: 0;
+    padding: 12px 18px;
 
-    color: #123b78;
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1.5;
 
-    font-size: 28px;
-
-    position: relative;
+    color: #ffffff;
+    background: #061f6b;
+    border-bottom: 4px solid #ff8c0a;
 }
 
 .about-lokpal h2::after {
-    content: "";
-
-    display: block;
-
-    width: 45px;
-    height: 3px;
-
-    background: #4aa9df;
-
-    margin-top: 8px;
+    display: none;
 }
 
+
+/* =========================
+   CONTENT
+========================= */
+
 .about-content {
+    flex: 1;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
     width: 100%;
+    padding: 18px;
 }
 
 .about-content p {
-    font-size: 15px;
+    margin: 0 0 14px;
 
-    line-height: 1.7;
+    font-size: 16px;
+    line-height: 1.55;
 
-    color: #333;
+    color: #1a1a1a;
 
     text-align: justify;
-
-    margin-bottom: 16px;
 }
 
+
+/* =========================
+   FACTS TABLE
+========================= */
+
+.about-facts {
+    width: 100%;
+    margin: 4px 0 20px;
+
+    border: 1px solid #d5def0;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.about-fact {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+
+    padding: 10px 14px;
+
+    background: #ffffff;
+}
+
+.about-fact:nth-child(even) {
+    background: #ffffff;
+}
+
+.about-fact dt {
+    font-size: 16px;
+    color: #1a1a1a;
+}
+
+.about-fact dd {
+    margin: 0;
+
+    font-size: 16px;
+    font-weight: 700;
+    text-align: right;
+
+    color: #061f6b;
+}
+
+
+/* =========================
+   BUTTON
+========================= */
+
 .about-content button {
-    padding: 9px 18px;
+    margin-top: auto;
+    padding: 10px 22px;
 
     border: none;
+    border-radius: 8px;
 
-    border-radius: 5px;
+    background: #061f6b;
+    color: #ffffff;
 
-    background: #14518d;
-
-    color: white;
+    font-size: 16px;
+    font-weight: 700;
 
     cursor: pointer;
+
+    transition: background-color 0.2s;
 }
 
 .about-content button:hover {
-    background: #0d3d70;
+    background: #12328f;
 }
+
+
+/* =========================
+   MOBILE
+========================= */
 
 @media (max-width: 768px) {
 
-    .about-lokpal {
-        padding: 15px;
+    .about-lokpal h2 {
+        padding: 10px 14px;
+        font-size: 18px;
     }
 
-    .about-lokpal h2 {
-        font-size: 20px;
+    .about-content {
+        padding: 14px;
     }
 
     .about-content p {
-        font-size: 11px;
-        line-height: 1.6;
+        font-size: 14px;
+    }
+
+    .about-fact {
+        flex-direction: column;
+        gap: 2px;
+    }
+
+    .about-fact dt,
+    .about-fact dd {
+        font-size: 14px;
+        text-align: left;
     }
 
     .about-content button {
-        padding: 7px 12px;
-        font-size: 10px;
+        padding: 9px 16px;
+        font-size: 14px;
     }
 }

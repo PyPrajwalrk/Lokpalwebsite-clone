@@ -23,6 +23,8 @@ function Home() {
 
             <Hero />
 
+            <div id="main-content"></div>
+
             <ComplaintSection />
 
             <div className="home-content-grid">

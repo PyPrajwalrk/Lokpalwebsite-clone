@@ -1,6 +1,26 @@
 import { useState } from "react";
 import "./Calendar.css";
 
+// Sample holiday list (verify against the official gazette before use)
+const holidayMap = {
+    "2026-01-26": "Republic Day",
+    "2026-08-15": "Independence Day",
+    "2026-10-02": "Gandhi Jayanti",
+    "2026-11-08": "Diwali",
+    "2026-11-24": "Guru Nanak Jayanti",
+    "2026-12-25": "Christmas"
+};
+
+const days = [
+    "Sunday",
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday",
+    "Saturday"
+];
+
 function Calendar() {
 
     const [currentDate, setCurrentDate] = useState(new Date());
@@ -9,7 +29,13 @@ function Calendar() {
         month: "long"
     });
 
+    const monthShort = currentDate.toLocaleDateString("en-GB", {
+        month: "short"
+    });
+
     const year = currentDate.getFullYear();
+
+    const monthKey = `${year}-${String(currentDate.getMonth() + 1).padStart(2, "0")}`;
 
     const previousMonth = () => {
         setCurrentDate(
@@ -22,16 +48,6 @@ function Calendar() {
             new Date(year, currentDate.getMonth() + 1, 1)
         );
     };
-
-    const days = [
-        "Sunday",
-        "Monday",
-        "Tuesday",
-        "Wednesday",
-        "Thursday",
-        "Friday",
-        "Saturday"
-    ];
 
     // First day of current month
     const firstDay = new Date(
@@ -52,91 +68,100 @@ function Calendar() {
         (_, index) => index + 1
     );
 
-    const holidays = [
-        {
-            date: 2,
-            type: "holiday"
-        },
-        {
-            date: 15,
-            type: "holiday"
-        },
-        {
-            date: 26,
-            type: "holiday"
-        }
-    ];
+    const today = new Date();
+
+    // Holidays of the month being shown
+    const monthHolidays = Object.entries(holidayMap)
+        .filter(([key]) => key.startsWith(monthKey))
+        .map(([key, name]) => `${key.slice(8)} ${monthShort} – ${name}`);
 
     return (
         <section className="calendar">
 
             <h2>Calendar</h2>
 
-            <div className="calendar-header">
+            <div className="calendar-body">
 
-                <button onClick={previousMonth}>
-                    ←
-                </button>
+                <div className="calendar-header">
 
-                <h2>
-                    {month} {year}
-                </h2>
+                    <button onClick={previousMonth} aria-label="Previous month">
+                        ‹
+                    </button>
 
-                <button onClick={nextMonth}>
-                    →
-                </button>
+                    <h3>
+                        {month} {year}
+                    </h3>
 
-            </div>
+                    <button onClick={nextMonth} aria-label="Next month">
+                        ›
+                    </button>
 
-            <div className="calendar-days">
+                </div>
 
-                {days.map((day) => (
-                    <div key={day}>
-                        {day}
-                    </div>
-                ))}
+                <div className="calendar-days">
 
-            </div>
-
-            <div className="calendar-dates">
-
-                {/* Empty boxes before first date */}
-                {Array.from({ length: firstDay }).map((_, index) => (
-                    <div key={`empty-${index}`}></div>
-                ))}
-
-                {/* Dates */}
-                {dates.map((date) => {
-
-                    // Check holiday
-                    const holiday = holidays.find(
-                        (item) => item.date === date
-                    );
-
-                    // Find day of week
-                    const dayIndex =
-                        (firstDay + date - 1) % 7;
-
-                    // Saturday or Sunday
-                    const isWeekend =
-                        dayIndex === 0 || dayIndex === 6;
-
-                    return (
-                        <div
-                            key={date}
-                            className={
-                                holiday
-                                    ? "holiday"
-                                    : isWeekend
-                                    ? "weekend"
-                                    : ""
-                            }
-                        >
-                            {date}
+                    {days.map((day) => (
+                        <div key={day} title={day}>
+                            {day.slice(0, 3)}
                         </div>
-                    );
+                    ))}
 
-                })}
+                </div>
+
+                <div className="calendar-dates">
+
+                    {/* Empty boxes before first date */}
+                    {Array.from({ length: firstDay }).map((_, index) => (
+                        <div key={`empty-${index}`} className="empty"></div>
+                    ))}
+
+                    {/* Dates */}
+                    {dates.map((date) => {
+
+                        const key = `${monthKey}-${String(date).padStart(2, "0")}`;
+                        const holiday = holidayMap[key];
+                        const isToday =
+                            today.getFullYear() === year &&
+                            today.getMonth() === currentDate.getMonth() &&
+                            today.getDate() === date;
+
+                        // Find day of week
+                        const dayIndex =
+                            (firstDay + date - 1) % 7;
+
+                        // Saturday or Sunday
+                        const isWeekend =
+                            dayIndex === 0 || dayIndex === 6;
+
+                        return (
+                            <div
+                                key={date}
+                                title={holiday || undefined}
+                                className={
+                                    holiday ? "holiday" : isWeekend ? "weekend" : ""
+                                }
+                            >
+                                <span className={isToday ? "date-num today" : "date-num"}>
+                                    {date}
+                                </span>
+                            </div>
+                        );
+
+                    })}
+
+                </div>
+
+                <div className="calendar-legend">
+                    <span><i className="legend-box holiday"></i> Holiday</span>
+                    <span><i className="legend-box today"></i> Today</span>
+                </div>
+
+                <p className="calendar-holidays">
+                    <strong>Holidays this month:</strong>{" "}
+                    {monthHolidays.length > 0
+                        ? monthHolidays.join("  |  ")
+                        : "None listed"}
+                </p>
 
             </div>
 

@@ -1,172 +1,233 @@
 .latest-information {
+    display: flex;
+    flex-direction: column;
+
+    /* equal height with the card next to it */
+    align-self: stretch;
+
     width: 100%;
     padding: 0;
+
+    background: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+
+    box-shadow: 0 6px 20px rgba(6, 31, 107, 0.14);
+
+    font-family: "Open Sans", "Segoe UI", Arial, sans-serif;
 }
 
+
+/* =========================
+   HEADER BAR
+========================= */
+
 .latest-information h2 {
-    color: #123b78;
+    margin: 0;
+    padding: 12px 18px;
 
-    font-size: 28px;
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1.5;
 
-    margin: 0 0 18px;
-
-    position: relative;
+    color: #ffffff;
+    background: #061f6b;
+    border-bottom: 4px solid #ff8c0a;
 }
 
 .latest-information h2::after {
-    content: "";
-
-    display: block;
-
-    width: 45px;
-    height: 3px;
-
-    background: #4aa9df;
-
-    margin-top: 8px;
+    display: none;
 }
+
+
+/* =========================
+   TABS
+========================= */
 
 .latest-tabs {
     display: flex;
+    gap: 4px;
 
-    gap: 5px;
+    padding: 8px 14px 0;
 
-    margin-bottom: 15px;
+    background: #ffffff;
+    overflow-x: auto;
 }
 
 .latest-tabs button {
-    padding: 9px 15px;
+    flex-shrink: 0;
 
-    border: 1px solid #cfe2f0;
+    padding: 10px 18px;
 
-    background: #ffffff;
+    border: none;
+    border-radius: 8px 8px 0 0;
 
-    color: #123b78;
+    background: transparent;
+    color: #061f6b;
 
-    font-size: 13px;
+    font-size: 16px;
+    font-weight: 700;
 
     cursor: pointer;
 
-    border-radius: 5px;
+    transition: background-color 0.2s;
 }
 
-.latest-tabs button:first-child {
-    background: #14518d;
-    color: white;
+.latest-tabs button:hover {
+    background: rgba(6, 31, 107, 0.08);
 }
+
+.latest-tabs button.active {
+    background: #d5e4fa;
+}
+
+
+/* =========================
+   NEWS LIST
+========================= */
 
 .latest-list {
+    flex: 1;
+
     width: 100%;
+    padding: 4px 18px;
 
     background: #ffffff;
-
-    border: 1px solid #dceaf4;
-
-    border-radius: 8px;
-
-    overflow: hidden;
-
-    margin-bottom: 15px;
 }
 
 .news-item {
-    width: 100%;
-
     display: flex;
+    align-items: flex-start;
+    gap: 14px;
 
-    align-items: center;
+    width: 100%;
+    padding: 14px 0;
 
-    gap: 10px;
-
-    padding: 12px;
-
-    border-bottom: 1px solid #e3edf4;
+    border-bottom: 1px solid #e3e9f2;
 }
 
 .news-item:last-child {
     border-bottom: none;
 }
 
-.news-arrow {
-    color: #14518d;
-    font-size: 12px;
-}
-
 .news-date {
-    font-size: 13px;
+    flex-shrink: 0;
 
-    color: #14518d;
+    padding: 5px 10px;
 
+    background: #061f6b;
+    color: #ffffff;
+
+    border-radius: 6px;
+
+    font-size: 14px;
+    font-weight: 700;
     white-space: nowrap;
-
-    font-weight: 600;
 }
 
 .news-title {
-    font-size: 13px;
-
-    color: #333;
-
     flex: 1;
+
+    font-size: 16px;
+    line-height: 1.45;
+
+    color: #1a1a1a;
 }
+
+
+/* =========================
+   BUTTONS
+========================= */
 
 .latest-buttons {
     display: flex;
-    gap: 8px;
+    gap: 12px;
+
+    padding: 14px 18px 18px;
+
+    background: #ffffff;
 }
 
 .latest-buttons button {
-    padding: 8px 16px;
+    padding: 10px 22px;
 
-    border: 1px solid #14518d;
+    border: 2px solid #061f6b;
+    border-radius: 8px;
 
-    border-radius: 5px;
+    font-size: 16px;
+    font-weight: 700;
 
     cursor: pointer;
 
-    background: #14518d;
-
-    color: white;
-
-    margin-top: 5px;
+    transition: background-color 0.2s, color 0.2s;
 }
 
-.latest-buttons button:hover {
-    background: #0d3d70;
+.latest-buttons .view-more {
+    background: #061f6b;
+    color: #ffffff;
 }
+
+.latest-buttons .view-more:hover {
+    background: #12328f;
+    border-color: #12328f;
+}
+
+.latest-buttons .archive {
+    background: #ffffff;
+    color: #061f6b;
+}
+
+.latest-buttons .archive:hover {
+    background: #061f6b;
+    color: #ffffff;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
 
 @media (max-width: 768px) {
 
     .latest-information h2 {
-        font-size: 20px;
+        padding: 10px 14px;
+        font-size: 18px;
     }
 
     .latest-tabs {
-        overflow-x: auto;
-        white-space: nowrap;
+        padding: 6px 8px 0;
     }
 
     .latest-tabs button {
-        font-size: 10px;
-        padding: 7px 9px;
-        flex-shrink: 0;
+        padding: 8px 12px;
+        font-size: 14px;
+    }
+
+    .latest-list {
+        padding: 2px 14px;
     }
 
     .news-item {
-        padding: 8px 6px;
-        gap: 5px;
+        flex-direction: column;
+        gap: 6px;
+
+        padding: 12px 0;
     }
 
     .news-date {
-        font-size: 9px;
+        font-size: 13px;
     }
 
     .news-title {
-        font-size: 9px;
+        font-size: 15px;
+    }
+
+    .latest-buttons {
+        padding: 12px 14px 14px;
     }
 
     .latest-buttons button {
-        font-size: 10px;
-        padding: 6px 10px;
+        padding: 9px 16px;
+        font-size: 14px;
     }
 }

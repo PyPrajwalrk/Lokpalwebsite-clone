@@ -1,11 +1,10 @@
 import { useState } from "react";
 import "./LatestInformation.css";
 
-function LatestInformation() {
+const tabs = ["News", "Notification", "Vacancy Circular"];
 
-    const [activeTab, setActiveTab] = useState("News");
-
-    const newsData = [
+const data = {
+    "News": [
         {
             date: "30 Sep 2026",
             title: "Lokpal of India Conducts an awareness programme"
@@ -18,9 +17,8 @@ function LatestInformation() {
             date: "25 Sep 2026",
             title: "Important update from Lokpal of India"
         }
-    ];
-
-    const notificationData = [
+    ],
+    "Notification": [
         {
             date: "29 Sep 2026",
             title: "Important notification regarding Lokpal activities"
@@ -33,9 +31,8 @@ function LatestInformation() {
             date: "20 Sep 2026",
             title: "Latest notification issued by Lokpal of India"
         }
-    ];
-
-    const vacancyData = [
+    ],
+    "Vacancy Circular": [
         {
             date: "27 Sep 2026",
             title: "Inviting applications for Consultant posts"
@@ -48,102 +45,59 @@ function LatestInformation() {
             date: "18 Sep 2026",
             title: "Vacancy notification issued by Lokpal of India"
         }
-    ];
+    ]
+};
+
+function LatestInformation() {
+
+    const [activeTab, setActiveTab] = useState("News");
 
     return (
         <section className="latest-information">
 
             <h2>Latest Information</h2>
 
-            <div className="latest-tabs">
+            <div className="latest-tabs" role="tablist">
 
-                <button onClick={() => setActiveTab("News")}>
-                    News
-                </button>
-
-                <button onClick={() => setActiveTab("Notification")}>
-                    Notification
-                </button>
-
-                <button onClick={() => setActiveTab("Vacancy Circular")}>
-                    Vacancy Circular
-                </button>
+                {tabs.map((tab) => (
+                    <button
+                        key={tab}
+                        role="tab"
+                        aria-selected={activeTab === tab}
+                        className={activeTab === tab ? "active" : ""}
+                        onClick={() => setActiveTab(tab)}
+                    >
+                        {tab}
+                    </button>
+                ))}
 
             </div>
 
 
             <div className="latest-list">
 
-                {activeTab === "News" &&
-                    newsData.map((news) => (
-                        <div className="news-item" key={news.date}>
+                {data[activeTab].map((item) => (
+                    <div className="news-item" key={`${item.date}-${item.title}`}>
 
-                            <span className="news-arrow">
-                                ▶
-                            </span>
+                        <span className="news-date">
+                            {item.date}
+                        </span>
 
-                            <span className="news-date">
-                                {news.date}
-                            </span>
+                        <span className="news-title">
+                            {item.title}
+                        </span>
 
-                            <span className="news-title">
-                                {news.title}
-                            </span>
-
-                        </div>
-                    ))
-                }
-
-
-                {activeTab === "Notification" &&
-                    notificationData.map((notification) => (
-                        <div className="news-item" key={notification.date}>
-
-                            <span className="news-arrow">
-                                ▶
-                            </span>
-
-                            <span className="news-date">
-                                {notification.date}
-                            </span>
-
-                            <span className="news-title">
-                                {notification.title}
-                            </span>
-
-                        </div>
-                    ))
-                }
-
-
-                {activeTab === "Vacancy Circular" &&
-                    vacancyData.map((vacancy) => (
-                        <div className="news-item" key={vacancy.date}>
-
-                            <span className="news-arrow">
-                                ▶
-                            </span>
-
-                            <span className="news-date">
-                                {vacancy.date}
-                            </span>
-
-                            <span className="news-title">
-                                {vacancy.title}
-                            </span>
-
-                        </div>
-                    ))
-                }
+                    </div>
+                ))}
 
             </div>
 
 
             <div className="latest-buttons">
 
-                <button>View More</button>
+                <button className="view-more">View More</button>
 
-                <button>Archive</button>
+                <button className="archive">Archive</button>
 
             </div>
 

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import "./Navbar.css";
 
 import orgStructure from "../../assets/orgstructure.pdf";
@@ -9,6 +9,16 @@ function Navbar() {
     const [menuOpen, setMenuOpen] = useState(false);
     const [aboutOpen, setAboutOpen] = useState(false);
     const [ordersOpen, setOrdersOpen] = useState(false);
+
+    const { pathname } = useLocation();
+
+    // Marks the tab of the page the user is currently on
+    const activeClass = (path) => {
+        const isActive =
+            path === "/" ? pathname === "/" : pathname.startsWith(path);
+
+        return isActive ? "active" : "";
+    };
 
     const closeMenu = () => {
         setMenuOpen(false);
@@ -41,6 +51,7 @@ function Navbar() {
 
                 <Link
                     to="/"
+                    className={activeClass("/")}
                     onClick={closeMenu}
                 >
                     Home
@@ -51,7 +62,7 @@ function Navbar() {
                     ABOUT US DROPDOWN
                 ========================= */}
 
-                <div className="nav-dropdown">
+                <div className={`nav-dropdown ${activeClass("/about")}`}>
 
                     <div className="about-menu">
 
@@ -64,9 +75,11 @@ function Navbar() {
 
                         <button
                             className="dropdown-arrow"
+                            aria-label="Toggle About Us menu"
+                            aria-expanded={aboutOpen}
                             onClick={() => setAboutOpen(!aboutOpen)}
                         >
-                            {aboutOpen ? "⌃" : "⌄"}
+                            <span className={`caret ${aboutOpen ? "open" : ""}`}></span>
                         </button>
 
                     </div>
@@ -118,13 +131,13 @@ function Navbar() {
                     E-FILING
                 ========================= */}
 
-                            <Link
-                                to="/efiling"
-                                className="efiling-highlight"
-                                 onClick={closeMenu}
-                                                >
-                                    e-Filing
-</Link>
+                <Link
+                    to="/efiling"
+                    className={activeClass("/efiling")}
+                    onClick={closeMenu}
+                >
+                    e-Filing
+                </Link>
 
                 {/* =========================
                     COMPLAINT CENTER
@@ -132,6 +145,7 @@ function Navbar() {
 
                 <Link
                     to="/complaint/lodge"
+                    className={activeClass("/complaint")}
                     onClick={closeMenu}
                 >
                     Complaint Center
@@ -142,7 +156,7 @@ function Navbar() {
                     ORDERS DROPDOWN
                 ========================= */}
 
-                <div className="nav-dropdown">
+                <div className={`nav-dropdown ${activeClass("/orders")}`}>
 
                     <div className="about-menu">
 
@@ -155,9 +169,11 @@ function Navbar() {
 
                         <button
                             className="dropdown-arrow"
+                            aria-label="Toggle Orders menu"
+                            aria-expanded={ordersOpen}
                             onClick={() => setOrdersOpen(!ordersOpen)}
                         >
-                            {ordersOpen ? "⌃" : "⌄"}
+                            <span className={`caret ${ordersOpen ? "open" : ""}`}></span>
                         </button>
 
                     </div>
@@ -219,6 +235,7 @@ function Navbar() {
 
                 <Link
                     to="/acts-rules"
+                    className={activeClass("/acts-rules")}
                     onClick={closeMenu}
                 >
                     Acts & Rules
@@ -231,6 +248,7 @@ function Navbar() {
 
                 <Link
                     to="/rti"
+                    className={activeClass("/rti")}
                     onClick={closeMenu}
                 >
                     RTI
@@ -243,6 +261,7 @@ function Navbar() {
 
                 <Link
                     to="/notifications"
+                    className={activeClass("/notifications")}
                     onClick={closeMenu}
                 >
                     Circulars / Notifications
@@ -255,6 +274,7 @@ function Navbar() {
 
                 <Link
                     to="/contact"
+                    className={activeClass("/contact")}
                     onClick={closeMenu}
                 >
                     Contact Us

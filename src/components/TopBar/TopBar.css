@@ -1,80 +1,182 @@
 .top-bar {
     width: 100%;
-    height: 35px;
+    min-height: 68px;
 
     display: flex;
     justify-content: space-between;
     align-items: center;
 
-    padding: 0 30px;
+    padding: 0 80px;
 
-    background-color: #000080;
-    color: white;
+    background-color: #f1f1f1;
+    border-bottom: 1px solid #dcdcdc;
+    color: #1a1a1a;
 
     box-sizing: border-box;
-
-    font-size: 16px;
+    font-size: 17px;
 }
 
 .top-bar .left,
 .top-bar .right {
     display: flex;
     align-items: center;
+    gap: 16px;
 }
 
-.top-bar .left {
-    gap: 35px;
+.flag {
+    width: 36px;
+    height: 24px;
+    flex-shrink: 0;
+    border: 1px solid #d0d0d0;
+    box-sizing: content-box;
 }
 
-.top-bar p {
-    margin: 0;
+.gov-hindi,
+.gov-english {
+    font-weight: 600;
+}
+
+.sep {
+    width: 1px;
+    height: 20px;
+    background: #8a8a8a;
+}
+
+.top-bar a {
+    color: #1a1a1a;
+    text-decoration: none;
+}
+
+.top-bar a:hover {
+    text-decoration: underline;
+}
+
+.screen-reader {
+    background: transparent;
+    border: none;
     padding: 0;
+    font: inherit;
+    color: #1a1a1a;
+    cursor: pointer;
 }
 
-.login-highlight {
+.screen-reader:hover,
+.screen-reader[aria-pressed="true"] {
+    text-decoration: underline;
+    color: #0b2a6f;
+}
+
+.text-size {
     display: flex;
-    align-items: center;
-
-    height: 31px;
-    padding: 0 18px;
-
-    border: 2px solid red;
-
-    color: white;
-
-    box-sizing: border-box;
-
-    animation: loginPulse 1.2s ease-in-out infinite;
+    gap: 6px;
 }
 
-@keyframes loginPulse {
+.text-size button {
+    min-width: 40px;
+    height: 40px;
+    padding: 0 8px;
 
-    0%,
-    100% {
-        background-color: transparent;
-        box-shadow: 0 0 0 transparent;
+    background: #ffffff;
+    color: #111;
+    border: 2px solid #999;
+    border-radius: 5px;
+
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.text-size button:hover {
+    border-color: #0b2a6f;
+}
+
+.text-size .contrast {
+    background: #000;
+    color: #fff;
+    border-color: #000;
+}
+
+.language {
+    height: 42px;
+    padding: 0 10px;
+
+    background: #ffffff;
+    color: #111;
+    border: 1px solid #c8c8c8;
+    border-radius: 5px;
+
+    font-size: 17px;
+    cursor: pointer;
+}
+
+.login-btn {
+    height: 44px;
+    padding: 0 22px;
+
+    background: #0b2a6f;
+    color: #ffffff;
+    border: none;
+    border-radius: 5px;
+
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.login-btn:hover {
+    background: #12399a;
+}
+
+@media (max-width: 1100px) {
+    .top-bar {
+        padding: 6px 20px;
+        font-size: 14px;
     }
 
-    50% {
-        background-color: rgba(255, 59, 48, 0.2);
-        box-shadow: 0 0 10px rgba(255, 59, 48, 0.8);
+    .screen-reader,
+    .right .sep {
+        display: none;
     }
 }
 
 @media (max-width: 768px) {
-
     .top-bar {
-        height: 32px;
-        padding: 0 12px;
+        padding: 6px 10px;
+        min-height: 48px;
         font-size: 12px;
     }
 
-    .top-bar .left {
-        gap: 15px;
+    .top-bar .left,
+    .top-bar .right {
+        gap: 8px;
     }
 
-    .login-highlight {
-        height: 28px;
-        padding: 0 10px;
+    .gov-hindi,
+    .left .sep,
+    .skip-link,
+    .text-size {
+        display: none;
     }
+
+    .flag {
+        width: 27px;
+        height: 18px;
+    }
+
+    .language {
+        height: 32px;
+        font-size: 13px;
+    }
+
+    .login-btn {
+        height: 32px;
+        padding: 0 14px;
+        font-size: 14px;
+    }
+}
+
+.user-name {
+    font-weight: 600;
+    color: #0b2a6f;
+    white-space: nowrap;
 }
